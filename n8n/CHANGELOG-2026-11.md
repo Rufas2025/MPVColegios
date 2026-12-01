@@ -51,7 +51,7 @@ Header Auth `AvjmcjATuLDd2jvx` (Apps Script). Chat Telegram autorizado: `5550833
 | 27/11 | WF-ROUTER `Gjc9slZAO5lcS5RM` | Comando **`/respondeu Nome`**: ramo novo nas mensagens de texto (nenhum nó existente mudou). Teste com pin data (execução 11395). Publicado `9e279d8e` (anterior `a54140b3`). Primeiro uso real ainda não feito. |
 | 27/11 | WF-07 `8lU1vWFLCFnW8zGp` (novo) | **Balanço semanal**, segunda 8h no Telegram: aceites, enviadas e respostas da semana anterior; acumulado por tipo de mensagem (modelo, automática, à mão) e por perfil; pendências. Só leitura. Consulta conferida no DEV (execução 11397), formatação com pin data (11400). Publicado `fcaae8c0`. Primeiro envio real: 30/11 8h. Fontes em `n8n/wf-07/`. |
 | 01/12 | Banco | Diagnóstico "1 resposta em 57" (`.claude/skills/linkedin-leads-ops/references/diagnostico-2026-12-01.md`): 49 das 57 foram o modelo v1 longo (125 a 150 palavras), enviado em mediana 7,5 dias depois do aceite. Os 10 cartões de 26/11 que seguiam em aprovação foram trocados pela **versão curta** (34 a 48 palavras, pergunta de uma linha), autorizado por Anderson: `save_message_edit`, token antigo consumido, cartões novos na fila (execução 16679). Script: `db/ops/2026-12-01_versao_curta_cartoes_26-11.sql`. |
-
+| 01/12 | Banco | Anderson **rejeitou a versão curta** ("não é para educação, não é para gestores"): os mesmos 10 cartões foram trocados de novo, agora pelo formato com rapport (jornada da pessoa, os 15 anos dele completando 16 em 2027, o tempo escasso nas escolas, "ainda assim tem eu aqui... por uma boa causa", pergunta final; 114 a 139 palavras). Execução 16695. Script: `db/ops/2026-12-01_rapport_cartoes_26-11.sql`. Decisão registrada em `references/referencias-mercado.md`. |
 
 ## Detalhes
 

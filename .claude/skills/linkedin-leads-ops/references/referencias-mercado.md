@@ -5,6 +5,21 @@ testes, não como verdade: quase todo número vem de empresas que vendem automa�
 Expandi, HeyReach, PhantomBuster), com dados observacionais da própria base. Os dados do próprio LinkedIn são de
 InMail de recrutador. Nada aqui muda a regra 1 do projeto: tudo é feito à mão pelo Anderson.
 
+## Decisão do Anderson (01/12/2026): não seguir a regra da mensagem curta
+
+Depois de ver a versão curta (30 a 45 palavras), o Anderson decidiu **não** usar mensagens curtas: os estudos são
+de público corporativo genérico, não de gestores de colégios particulares, e ele acredita em mensagem com
+contexto e rapport. Formato que ele quer:
+1. Saudação e agradecimento (regra de gênero de sempre).
+2. A pessoa: jornada, escola, tempo de casa quando houver fonte, parabéns.
+3. Ele: 15 anos no segmento educacional, completando 16 em 2027, sempre com colégios particulares; o tempo
+   virou recurso escasso nas escolas; 200 dias letivos de 2027, rematrícula, folha, 13º, férias; "e ainda assim
+   tem eu aqui te chamando no LinkedIn, mas é por uma boa causa".
+4. Uma pergunta ligada à pessoa.
+5. "Grande abraço," / "Rufino".
+Não propor de novo encurtar a mensagem por causa das estatísticas abaixo. O que segue valendo daqui: mandar no
+dia do cartão, um follow-up, medir com `/respondeu` e o balanço de segunda.
+
 ## O que os dados dizem
 
 | Tema | Achado | Fonte |
