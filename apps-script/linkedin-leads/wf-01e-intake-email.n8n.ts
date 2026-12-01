@@ -111,7 +111,7 @@ function extrairEscola(headline) {
   return null;
 }
 
-// Modelo v2 (Anderson, 25/11/2026): tom de escuta, curto, uma pergunta fácil no fim.
+// Pergunta final (desde o modelo v2, 25/11/2026): uma pergunta no fim, pelo perfil do cargo.
 // A pergunta muda pelo perfil do cargo (hipótese pelo título, nunca diagnóstico):
 //   mantenedor/fundador/sócio/CEO -> números da escola (captação e rematrícula);
 //   direção pedagógica, coordenação, diretor de ensino -> engajamento dos alunos;
@@ -125,14 +125,18 @@ function perfilPergunta(headline) {
   return 'GESTAO';
 }
 
+// Modelo v3 (Anderson, 01/12/2026): contexto e rapport, sem regra de mensagem curta.
+// Parágrafo da pessoa (o WF-06 troca pela jornada real quando a pesquisa acha) + parágrafo do Rufino (fixo:
+// 16 anos em 2027, tempo escasso, "por uma boa causa") + pergunta pelo perfil do cargo.
+var PARAGRAFO_RUFINO = 'Completo 16 anos no segmento educacional em 2027, sempre ao lado de colégios particulares, e tenho percebido o quanto o tempo virou um recurso escasso nas escolas. Imagino que a sua cabeça já esteja nos 200 dias letivos de 2027, entre rematrícula, folha de pagamento, 13º e férias. E ainda assim tem eu aqui te chamando no LinkedIn. Rsrs Mas é por uma boa causa!';
 function mensagem(primeiro, g, escola, headline) {
   var saud = g === 'M' ? 'Fala' : 'Olá';
   var agr = g === 'M' ? 'Valeu' : 'Obrigado';
-  var abertura = '';
+  var pessoa = 'Estar à frente de uma escola hoje é cuidar de muita coisa ao mesmo tempo. Parabéns pelo trabalho!';
   var local = ' aí';
   if (escola) {
     var masc = /^(col[eé]gio|grupo|instituto|centro|sistema|educand[aá]rio|liceu|externato|complexo|ensino)/i.test(escola);
-    abertura = 'Vi que você está à frente ' + (masc ? 'do' : 'da') + ' ' + escola + '. ';
+    pessoa = 'Vi que você está à frente ' + (masc ? 'do' : 'da') + ' ' + escola + '. Imagino o tamanho da responsabilidade. Parabéns pelo trabalho!';
     local = ' aí ' + (masc ? 'no' : 'na') + ' ' + escola;
   }
   var perfil = perfilPergunta(headline);
@@ -144,7 +148,9 @@ function mensagem(primeiro, g, escola, headline) {
     '',
     agr + ' por ter aceito o meu convite aqui no LinkedIn!',
     '',
-    abertura + 'Depois de 15 anos no segmento educacional, percebo o quanto a educação mudou, e cada escola tem a sua história. Conversar com quem está na liderança é o que mais me ensina.',
+    pessoa,
+    '',
+    PARAGRAFO_RUFINO,
     '',
     primeiro + ', o que tem funcionado' + local + ' para ' + objetivo + '?',
     '',
@@ -369,7 +375,7 @@ const registrar = node({
     p_confianca                    => 0.6,
     p_sensivel                     => false,
     p_alertas                      => $12::jsonb,
-    p_brain_version                => 'intake-email-template-v2',
+    p_brain_version                => 'intake-email-template-v3',
     p_mensagem                     => $13,
     p_workflow_name                => 'WF-01E',
     p_execution_id                 => $14,
@@ -377,7 +383,7 @@ const registrar = node({
     p_data_conexao_confirmado_por  => 'sistema:email-linkedin'
 );`,
       options: {
-        queryReplacement: expr("{{ [ $json.idempotency_key, $json.nome, $json.primeiro_nome, $json.cargo, $json.escola, $json.profile_url, $json.data_conexao, $json.headline, $json.ganchos, 'Escuta: o que tem funcionado (pergunta pelo perfil do cargo)', 'Entrada automática pelo e-mail de aceite do LinkedIn; modelo v2 (tom de escuta) aprovado por Anderson em 25/11/2026', '[]', $json.mensagem, String($execution.id) ] }}")
+        queryReplacement: expr("{{ [ $json.idempotency_key, $json.nome, $json.primeiro_nome, $json.cargo, $json.escola, $json.profile_url, $json.data_conexao, $json.headline, $json.ganchos, 'Escuta: o que tem funcionado (pergunta pelo perfil do cargo)', 'Entrada automática pelo e-mail de aceite do LinkedIn; modelo v3 (contexto e rapport) aprovado por Anderson em 01/12/2026', '[]', $json.mensagem, String($execution.id) ] }}")
       }
     },
     credentials: { postgres: newCredential('Rufino LinkedIn DEV') }

@@ -12,6 +12,8 @@ function citaEscola(msg, escola) {
   if (!palavras.length) return texto.indexOf(semAcento(escola)) >= 0;
   return palavras.some(function (w) { return new RegExp('\\b' + w + '\\b').test(texto); });
 }
+// 01/12: formato com rapport (Anderson). O parágrafo do Rufino vem fixo e tem de estar inteiro na mensagem.
+var PARAGRAFO_RUFINO = 'Completo 16 anos no segmento educacional em 2027, sempre ao lado de colégios particulares, e tenho percebido o quanto o tempo virou um recurso escasso nas escolas. Imagino que a sua cabeça já esteja nos 200 dias letivos de 2027, entre rematrícula, folha de pagamento, 13º e férias. E ainda assim tem eu aqui te chamando no LinkedIn. Rsrs Mas é por uma boa causa!';
 var saida = [];
 var pedidos = $('Montar Pedido').all();
 $input.all().forEach(function (it, i) {
@@ -35,7 +37,8 @@ $input.all().forEach(function (it, i) {
     if (/nos conectamos|https?:|www\.|linkedin\.com|rocketreach|zoominfo|escavador/i.test(m)) throw new Error('termo proibido');
     if (/[*"“”]/.test(m)) throw new Error('negrito ou aspas');
     var palavras = m.split(/\s+/).length;
-    if (palavras > 110 || palavras < 35) throw new Error('tamanho fora do padrão: ' + palavras + ' palavras');
+    if (palavras > 170 || palavras < 95) throw new Error('tamanho fora do padrão: ' + palavras + ' palavras');
+    if (m.indexOf(PARAGRAFO_RUFINO) < 0) throw new Error('parágrafo do Rufino diferente do aprovado');
     if (m.indexOf(base.primeiro_nome) < 0) throw new Error('sem o primeiro nome');
     var escola = escolaDoBloco(base.bloco_cartao) || base.instituicao || null;
     if (!escola) throw new Error('escola atual não confirmada');
