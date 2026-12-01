@@ -20,6 +20,17 @@ contexto e rapport. Formato que ele quer:
 Não propor de novo encurtar a mensagem por causa das estatísticas abaixo. O que segue valendo daqui: mandar no
 dia do cartão, um follow-up, medir com `/respondeu` e o balanço de segunda.
 
+## Regra de fatos (01/12/2026, depois do erro do Nilson): sem margem para erro
+
+A pesquisa pública não lê o LinkedIn; ela busca na web e pega site agregador e matéria antiga. Por isso:
+- **Escola e cargo** só entram na mensagem se estiverem no título do aceite (campo do e-mail) ou se o Anderson
+  confirmou (print do perfil). Pesquisa que aponta outra escola que não a do título, ou que dá escola quando o
+  título não tem nenhuma, **não é fato**.
+- Trajetória, tempo de casa, eventos e prêmios da pesquisa só entram com confiança **alta** e escola batendo com o
+  título. Confiança média nunca vira fato na mensagem.
+- Na dúvida, o parágrafo da pessoa fica genérico ("Estar à frente de uma escola hoje é cuidar de muita coisa...")
+  ou se pede o print do perfil ao Anderson.
+
 ## O que os dados dizem
 
 | Tema | Achado | Fonte |
