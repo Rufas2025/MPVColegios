@@ -31,6 +31,12 @@ A pesquisa pública não lê o LinkedIn; ela busca na web e pega site agregador 
 - Na dúvida, o parágrafo da pessoa fica genérico ("Estar à frente de uma escola hoje é cuidar de muita coisa...")
   ou se pede o print do perfil ao Anderson.
 
+**Trajetória longa pede destaque (Anderson, 01/12, caso Sonia Costa):** quando a pessoa tem décadas de casa (ex.: 30
+anos na Fundação Bradesco, 20 na direção), isso vira o centro da mensagem, e o parágrafo do Rufino conversa com
+ela ("ainda estou na metade da sua história... imagino você há 30 anos aí"). Mensagem genérica para quem tem uma
+história dessas é um erro de sinalização. Esse dado costuma estar só na Experiência do perfil: pedir o print ao
+Anderson quando o título for genérico ("Diretor Pedagógico Educacional") e a pessoa parecer sênior.
+
 ## O que os dados dizem
 
 | Tema | Achado | Fonte |
