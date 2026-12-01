@@ -118,10 +118,14 @@ NOVO → AGUARDANDO_D1 → AGUARDANDO_APROVACAO → APROVADO → PRONTO_PARA_ENV
   na hora (encerra a cadência), sem esperar o lembrete D+5. Busca por trecho do nome, sem acento; nome exato
   desempata; só vale para quem está em `FOLLOWUP_PENDENTE`. O balanço de segunda (WF-07) conta respostas por
   `connection_status_history.new_status = 'RESPONDEU'`.
+- **Formato da mensagem D+1 (Anderson, 01/12/2026): contexto e rapport, nunca mensagem curta.** Saudação e
+  agradecimento; parágrafo sobre a pessoa (jornada, escola, parabéns); parágrafo fixo do Rufino ("Completo 16 anos
+  no segmento educacional em 2027 ... Mas é por uma boa causa!"); uma pergunta ligada à pessoa; "Grande abraço,
+  Rufino". Modelo v3 no WF-01E; o WF-06 troca só o parágrafo da pessoa. Ver `references/referencias-mercado.md`.
 - **WF-06 Mensagem Personalizada** (`djZXn0euadA5Zg8h`, publicado 26/11, dias úteis 8h30): pega quem vira cartão
   às 9h, com versão 1 do modelo e pesquisa alta/média; Claude Opus 5.5 escreve no formato aprovado
   (`n8n/wf-06/prompt-sistema.txt`), `validar.js` confere (saudação, agradecimento, exatamente 2 `?`: "Tudo bem?" e a
-  pergunta final, 35 a 110 palavras, sem travessão/URL/aspas, assinatura) e `save_auto_message` (migração 016)
+  pergunta final, 95 a 170 palavras, parágrafo do Rufino inteiro, escola citada, sem travessão/URL/aspas, assinatura) e `save_auto_message` (migração 016)
   grava a versão 2 com `edited_by='auto-pesquisa:claude-opus-5-5'`. Se a IA recusar ou a validação falhar, fica o
   modelo. Nunca mexe em cartão já emitido nem em edição humana. Custo ~US$ 0,03 por mensagem. Para comparar taxa de
   resposta: `message_versions.edited_by LIKE 'auto-pesquisa:%'`.
