@@ -40,8 +40,16 @@ function limparNome(n) {
   return s;
 }
 
-var FEM = new Set(['raquel','isabel','mabel','ingrid','ruth','ester','esther','carmen','karen','ellen','suellen','evelyn','jocelyn','miriam','myriam','beatriz','thais','tais','ines','iris','liz','lis','abigail','rachel','lourdes','mercedes','doris']);
-var MASC = new Set(['felipe','filipe','henrique','jorge','alexandre','jose','andre','guilherme','vicente','clemente','dante','duarte','jaime','rene','onofre','davi','levi','ravi','luca','wesley','sidney','rodney','rudney']);
+// 03/12/2026 (Anderson): "Héllen" saiu como homem. Regra: mulher ou nome em dúvida = "Olá/Obrigado"; só homem
+// reconhecido = "Fala/Valeu". Nome terminado em consoante que não está nas listas agora é dúvida (antes era homem).
+var FEM = new Set(['raquel','isabel','mabel','ingrid','ruth','ester','esther','carmen','karen','ellen','hellen','helen','elen','suellen','evelyn','jocelyn','miriam','myriam','beatriz','thais','tais','ines','iris','liz','lis','abigail','rachel','lourdes','mercedes','doris','leonor','lisamar','fanny','kelly','nathaly','sueli','suely','marli','marly','lucy','nely','eli']);
+var MASC = new Set(['felipe','filipe','henrique','jorge','alexandre','jose','andre','guilherme','vicente','clemente','dante','duarte','jaime','rene','onofre','davi','levi','ravi','luca','wesley','sidney','rodney','rudney',
+  'rafael','raphael','gabriel','daniel','samuel','manoel','manuel','miguel','israel','ismael','joel','abel','emanuel','natanael','leonel','ezequiel','misael',
+  'artur','arthur','cesar','junior','walter','wagner','roger','peter','william','wiliam','luis','luiz','raul','saul',
+  'ademir','valdir','vladimir','wladimir','gilmar','osmar','josimar','valdemar','almir','edmar','ramon','jader','werter','helder','wendel','wendell',
+  'maycon','maicon','jean','juan','ruan','renan','ivan','alan','allan','adrian','christian','cristian','brian','kevin','ian','yan','james','nagib','walid','jaymess','joaquim','benjamim','benjamin','efraim']);
+// Terminações quase sempre masculinas no Brasil (Nilson, Elton, Marcos, Matheus, Lucas, Vitor). Nome ambíguo (Kim) fica Olá.
+var FIM_MASC = /(son|ton|os|us|as|or)$/;
 // 25/11/2026: cargo no feminino no título decide antes do nome (ex.: "Lisamar", terminado em consoante, é "Diretora").
 var CARGO_FEM = /\\b(diretora|coordenadora|fundadora|mantenedora|professora|socia|proprietaria|gestora|supervisora|orientadora|presidenta)\\b/;
 function genero(primeiro, headline) {
@@ -53,7 +61,7 @@ function genero(primeiro, headline) {
   var u = p.slice(-1);
   if (u === 'a') return 'F';
   if (u === 'o') return 'M';
-  if ('bcdfghjklmnpqrstvwxz'.indexOf(u) >= 0) return 'M';
+  if (FIM_MASC.test(p)) return 'M';
   return 'N';
 }
 

@@ -28,8 +28,12 @@ para o trabalho na automação do LinkedIn.
    local (aplicar, testar, rollback restaura md5, reaplicar). No DEV, usar a credencial DDL com
    `SET LOCAL ROLE n8n_rufino_linkedin_owner_dev;` logo após `BEGIN;`.
 8. **Backup antes de alterar workflow:** `versionId` + JSON em `n8n/backups/AAAA-MM-DD/`.
-9. **Textos para leads:** regras de saudação por gênero, sem "nos conectamos", sem travessão, revisão com
-   a skill `nar-eco-revisao-antislop`. Nunca enviar mensagem comercial em teste.
+9. **Textos para leads:** sem "nos conectamos", sem travessão, revisão com a skill `nar-eco-revisao-antislop`.
+   Nunca enviar mensagem comercial em teste. **Saudação por gênero (nunca errar):**
+   - Mulher **ou nome em dúvida**: "Olá, Nome! Tudo bem?" e "Obrigado por ter aceito o meu convite aqui no LinkedIn!"
+   - Homem reconhecido: "Fala, Nome! Tudo bem?" e "Valeu por ter aceito o meu convite aqui no LinkedIn!"
+   - Nunca misturar ("Fala" com "Obrigado"). Cargo no feminino no título decide; nome que não está nas listas e
+     não termina em -a/-o vira dúvida (Olá). Código: `genero()` no WF-01E (`apps-script/linkedin-leads/`).
 10. **Commit e push só quando o Anderson pedir** (ou um hook exigir), no branch de trabalho em uso.
 
 ## Mapa rápido
